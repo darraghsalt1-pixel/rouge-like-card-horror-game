@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnj8x1jrgvim4"
-path="res://.godot/imported/flashlight.png-8a1f4441c55773fb26e2940de9931ffd.ctex"
+uid="uid://vihpjbc13igc"
+path="res://.godot/imported/burn card.png-03270b334f625bdf783fd3bc2c912917.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Package/flashlight.png"
-dest_files=["res://.godot/imported/flashlight.png-8a1f4441c55773fb26e2940de9931ffd.ctex"]
+source_file="res://Package/burn card.png"
+dest_files=["res://.godot/imported/burn card.png-03270b334f625bdf783fd3bc2c912917.ctex"]
 
 [params]
 
