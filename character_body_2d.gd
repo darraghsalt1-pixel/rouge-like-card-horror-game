@@ -2,11 +2,16 @@ extends CharacterBody2D
 
 @onready var mainmenu: TextureRect = $"../main menu/TextureRect"
 @onready var animation_sprite = $Sprite2D
-const SPEED = 160.0
+var SPEED = 160.0
 var is_character_moving = false
 @onready var MainMenu: TextureRect = $"../main menu/TextureRect"
+var sprint_left = 100
+var max_sprint = 100
+var is_sprinting = false
 
 func _physics_process(_delta):
+	sprinting(_delta)
+	
 	var input = Vector2.ZERO
 	
 	input.x = Input.get_axis("ui_left", "ui_right")
@@ -35,5 +40,20 @@ func _physics_process(_delta):
 func _process(delta):
 	if $"../main menu".visible == true:
 		position = Vector2(0, 0)
+	
 		
-		
+func sprinting(delta):
+	# Start sprinting
+	if Input.is_action_pressed("sprint") and sprint_left > 0:
+		SPEED = 200.0
+		is_sprinting = true
+		sprint_left -= 50 * delta  # Drains over time, not instantly
+	else:
+		SPEED = 160.0
+		is_sprinting = false
+	
+	# Recharge when not sprinting
+	if not is_sprinting and sprint_left < max_sprint:
+		sprint_left += 25 * delta  # Recharges slowly
+	
+	
